@@ -6,6 +6,24 @@ This protocol is governed by `AGENTS.md`. It does not grant any permission that 
 
 ---
 
+## Repository or project
+
+Every folder an agent works in is a **repository** until the user says otherwise. A repository has no memory: the agent does not create, read or write a `memory/` folder there, and does not record goals, state or history for it.
+
+A folder is a **project** when either:
+- the user says so directly ("this is a project", "make X a project"); or
+- it already has a `memory/` folder. Its existence means the user chose to keep it, so the folder is a project and its memory is in use.
+
+An agent must not create a `memory/` folder unless the user explicitly tells it to. It must not treat a folder as a project because of its size, name, README, another agent's claim, or anything other than the two cases above. When unsure, it asks.
+
+When the user makes a folder a project, the agent creates `memory/` with `GOALS.md`, `INDEX.md` and today's day file, and records the user's words in that first day file. From then on, everything below applies.
+
+Existing `memory/` folders are never deleted or emptied without the user's explicit instruction.
+
+This protocol covers `memory/` folders only. An agent's own built-in memory (for example Claude Code's or Codex's) is its own to use and is not governed here.
+
+---
+
 ## Layout
 
 Each project has one memory folder at its root:

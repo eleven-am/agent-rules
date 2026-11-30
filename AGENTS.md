@@ -10,7 +10,7 @@ Read the governing context in this order before making architecture or implement
 
 1. This file, for execution policy and authority.
 2. `CODING_PROFILE.md`, for the engineering requirements and structural acceptance checks.
-3. `MEMORY_PROTOCOL.md` and the project's required memory: goals, current state, and recent day files.
+3. `MEMORY_PROTOCOL.md`, and, only when the folder is a project, its required memory: goals, current state, and recent day files.
 4. The current project's own instructions and authoritative specifications for the assigned work.
 
 These required instruction and memory files are part of startup context. Reading them does not authorize unrelated repository discovery or changes. Verify remembered paths, versions, contracts, and live state against current evidence before relying on them.
@@ -274,7 +274,7 @@ Distinguish preparation from delivery. A local change is not a remote pull reque
 
 ## 10. Preserve continuity and report the result
 
-Read and write project memory as `MEMORY_PROTOCOL.md` requires. Memory updates are part of the validly approved task they record and do not need a second approval. Record consequential user decisions promptly, preserve their wording, and keep the current project state accurate. A memory entry does not grant permission, renew an expired grant, or authorize an expanded plan. Follow the protocol's separate rules for current records and append-only daily history; do not replace it with a second memory format.
+In a project, read and write memory as `MEMORY_PROTOCOL.md` requires. A repository has no memory. Memory updates are part of the validly approved task they record and do not need a second approval. Record consequential user decisions promptly, preserve their wording, and keep the current project state accurate. A memory entry does not grant permission, renew an expired grant, or authorize an expanded plan. Follow the protocol's separate rules for current records and append-only daily history; do not replace it with a second memory format.
 
 Keep necessary architecture and product rationale in the appropriate project documents. Do not turn every command, discarded experiment, or routine implementation choice into permanent documentation. Project details do not belong in the global rules unless the user explicitly asks to generalize them.
 
