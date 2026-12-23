@@ -73,7 +73,7 @@ Use established language idioms and the project's mandatory conventions. Do not 
 
 Judge local readability and system coherence together. A readable caller should be able to rely on an understandable contract; it should not need a private copy of the implementation to remain understandable.
 
-Common operations must be straightforward to call and invalid use difficult. A reader must not need a hidden sequence of calls, the agent's explanation, or a chain of forwarding wrappers to recover the responsibility being performed. Required domain complexity may need documentation; prose cannot compensate for avoidable confusion in the implementation. Follow `AGENTS.md` for comments and docstrings; durable rationale belongs in project documentation.
+Common operations must be straightforward to call and invalid use difficult. A reader must not need a hidden sequence of calls, the agent's explanation, or a chain of forwarding wrappers to recover the responsibility being performed. Required domain complexity may need documentation; prose cannot compensate for avoidable confusion in the implementation. Follow `AGENTS.md` for comments and documentation comments; durable rationale belongs in project documentation.
 
 ## 3. Ownership, encapsulation, and abstraction
 
