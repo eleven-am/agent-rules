@@ -115,9 +115,23 @@ Reduced repetition alone is insufficient. A generic callback interface, configur
 
 Do not satisfy the call-site requirement by hiding complexity in an unreadable helper. Review the owner and representative callers together. Likewise, do not make a caller locally convenient by duplicating its owner's policy.
 
+### Keep files cohesive and small
+
+A source file holds one cohesive concept. Every function, type, and constant in it belongs to the same responsibility, so a reader can name the file's job in one short phrase. Code for a different concept goes to the file that owns that concept, or to a new one, even when the same feature uses it: a calculator's arithmetic file holds arithmetic, not the delete button.
+
+Within a cohesive file, split again when it becomes noisy: when a reader must hold several sub-concepts in mind at once to follow it, each sub-concept gets its own file.
+
+No hand-written source file exceeds 500 lines. That is a hard ceiling, not a target. Most files should stay well under 200 lines, and a file nearing 300 lines is a signal to look for the split. Generated files are exempt and must state that they are generated.
+
+Split by responsibility, never by line count alone. Do not create grab-bag files such as `utils`, `helpers`, `misc`, or `common`, and do not split one function across files to meet a number.
+
+Code is written for its owner to review. Someone opening a file must understand what it does and why it belongs there without reading the rest of the codebase.
+
+When a change touches a file that breaks this rule, split it as part of the change when that is within the approved scope; otherwise report the violation with the proposed split.
+
 ### Split by responsibility
 
-Prefer modules with meaningful, complete responsibilities and small, useful interfaces. Split an overloaded module along the concepts it mixes. Do not split a cohesive operation merely to reduce file length, or keep unrelated responsibilities together merely to reduce file count.
+Prefer modules with meaningful, complete responsibilities and small, useful interfaces. Split an overloaded module along the concepts it mixes. Never split one cohesive operation across files to meet a size limit; a file that holds several operations is split by operation. Do not keep unrelated responsibilities together merely to reduce file count.
 
 A wrapper earns its place by owning a real boundary, invariant, translation, or responsibility. A module that only forwards arguments without adding such a boundary usually adds navigation rather than understanding.
 
