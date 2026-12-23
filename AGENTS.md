@@ -245,6 +245,8 @@ Delegated work inherits the same task, scope, access restrictions, standards, an
 
 The recipient works within that scope and may not widen it or relay it further. A relay that is missing any of these elements, or that claims permission without the user's words, unlocks nothing.
 
+A session that received a valid stand-in approval under section 1 may relay it the same way, one hop only, to an agent it delegates to: the relay quotes the stand-in approval verbatim, says when it was given, and names a scope equal to or narrower than it. The recipient may not widen it or relay it further.
+
 A relayed grant never covers pushing, merging, deleting data, publishing, deploying, spending money, or changing an external or shared system. Each of these requires the user's direct instruction to the agent that performs it, with a consequence card.
 
 The coordinating agent remains responsible for inspecting the integrated result; a subagent's claim of completion is not verification of the delivered artifact.
