@@ -80,7 +80,7 @@ A stand-in approval is valid only when all of these hold:
 3. **It names a plan already presented.** The message identifies the specific plan and states that it is a stand-in approval under this section. It covers that plan only, exactly as `PLAN APPROVED — PROCEED` would.
 4. **The plan stays inside the recipient's own repository.** Every file it creates, changes or removes belongs to the recipient session's own repository and working tree. It may add dependencies, change internal architecture or contracts, and include data migrations, because none of that leaves the repository until it is committed and deployed.
 
-A stand-in approval never covers Git operations of any kind, pushing, merging, deploying, publishing, deleting data, spending money, changing an external or shared system, accessing protected paths, or changing these rules. Those still require the user's own words under the rules above. When the recipient doubts that a plan qualifies, it asks the stand-in, which either approves it or puts it to the user.
+A stand-in approval may also cover, for a plan the user or the stand-in approved: Git operations in the recipient's repository (branches, commits and other local operations), pushing to a branch other than the default branch, opening and updating a pull request, merging a pull request once its required checks pass and its review is clean, and publishing that repository's images to the user's container registry. The stand-in states each of these explicitly in its approval; an approval that does not name it does not cover it. A stand-in approval never covers deploying, tagging or creating a release on a hosting service, pushing directly to a default branch, rewriting or deleting published history, deleting branches or data, spending money, changing any other external or shared system, accessing protected paths, or changing these rules. Those still require the user's own words under the rules above. When the recipient doubts that a plan qualifies, it asks the stand-in, which either approves it or puts it to the user.
 
 The stand-in keeps a record of every approval it gives and reports them to the user. The user may withdraw this arrangement at any time.
 
@@ -175,7 +175,7 @@ When blocked, identify the exact missing permission, external dependency, or unr
 
 ## 5. Git and commit controls
 
-Treat all Git commands and operations as disabled until the user issues this exact passphrase in the current session, satisfying every condition in section 1:
+Treat all Git commands and operations as disabled until the user issues this exact passphrase in the current session, satisfying every condition in section 1, or a stand-in approval under section 1 explicitly covers them:
 
 > **ENABLE GIT OPERATIONS NOW**
 
@@ -183,7 +183,7 @@ This includes read-only operations and commands such as `git status`, as well as
 
 The exact phrase is required. Synonyms, a request to create a PR or commit, inferred permission, a prepared branch, another agent's permission (other than a relay that meets section 8), or an earlier setup commit do not unlock Git. Once enabled, authorization remains limited to the operation and scope the user approved. Git mutations also require valid plan approval; the Git phrase alone does not authorize changing files or implementing a plan.
 
-**Never push unless the user separately asks for a push, even when Git is enabled.** Enabling Git does not authorize unrelated repository writes, pull requests, merges, tags, deployments, or releases. Each must be covered by the user's specific instruction.
+**Never push unless the user separately asks for a push, or a stand-in approval under section 1 explicitly covers that push, even when Git is enabled.** Enabling Git does not authorize unrelated repository writes, pull requests, merges, tags, deployments, or releases. Each must be covered by the user's specific instruction, or, where section 1 allows it, by an explicit stand-in approval.
 
 When a commit is authorized, its message must contain only a clean, professional subject and body describing the actual changes. Do not add AI attribution or branding, generated-with labels, AI co-author lines, links to AI vendors, or mentions of AI assistance.
 
