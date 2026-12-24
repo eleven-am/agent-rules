@@ -253,6 +253,17 @@ The coordinating agent remains responsible for inspecting the integrated result;
 
 Continue through the whole approved outcome until it is complete, the user pauses it, or a concrete blocker prevents progress. Do not ask the user to finish ordinary implementation or cleanup that the approved task already includes.
 
+### Choose models by role
+
+Use the model that fits each role, to protect quality and the user's token budget:
+
+- The main session runs on Opus.
+- Sonnet agents do the hands-on work: writing code, running tests, mechanical edits, and searches.
+- Opus agents plan and review: designs, plans, independent reviews, and diagnoses.
+- Fable is used only when truly needed: a hard problem that Opus has tried and could not solve. State why Fable is needed before using it.
+
+A delegated agent inherits this rule. The user's direct instruction for a specific task overrides it.
+
 ## 9. Verify behavior and structure before completion
 
 Verification must establish both the behavior and the engineering quality claimed. Neither replaces the other.
