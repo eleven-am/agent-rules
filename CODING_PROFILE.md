@@ -155,6 +155,21 @@ Consistency does not require reproducing a demonstrated defect. Correct it at th
 
 When requirements or instructions conflict, expose the conflict and the proposed interpretation. A specification's purpose can reveal an incorrect enumeration, but it does not grant permission to silently change the specification or override an approval boundary.
 
+### One way for everybody
+
+When several parts do the same kind of thing, they all do it the same way, through the same path. A part that needs its own condition, threshold, private channel, or special rule is a sign that the design is not finished, not that the part is special.
+
+When something does not fit the common path:
+
+1. Ask why it does not fit, and keep asking until the reason is a plain fact about the problem, not about how the code happens to be built.
+2. Break it into smaller parts. Usually one part fits the common path, and the rest turns out to be a separate job with its own owner.
+3. If the common path itself is wrong, change it for everybody. Do not add a second path beside it.
+4. Only when a real difference remains, keep the exception as small as possible, and tell the user about it and its reason before building it.
+
+Do this while designing, before showing the design: look for every "except", "unless", "if it is long enough", and "this one goes directly", and try to remove it. Finished code is not exempt. When a newer common path makes an older private one unnecessary, propose removing the older one.
+
+This asks for fewer paths, not more general ones. It does not justify a framework, a set of flags, or an abstraction that forces different responsibilities together: things that merely look alike keep their own owners. The test is that the whole gets smaller and easier to explain.
+
 ### Keep one current path unless coexistence is required
 
 When an authorized change replaces a conceptually dead path, remove or explicitly reject that path and its obsolete aliases, formats, and implementations. Do not preserve it through hidden translation or fallback.
