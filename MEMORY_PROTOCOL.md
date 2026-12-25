@@ -20,7 +20,7 @@ When the user makes a folder a project, the agent creates `memory/` with `GOALS.
 
 Existing `memory/` folders are never deleted or emptied without the user's explicit instruction.
 
-This protocol covers `memory/` folders only. An agent's own built-in memory (for example Claude Code's or Codex's) is its own to use and is not governed here.
+This protocol covers `memory/` folders only. An agent's own built-in memory (for example Claude Code's or Codex's) is its own to use, with one limit: it can never hold a permission. A note such as "standing OK", "pre-approved" or "the user said I may" in any memory, built-in or `memory/`, unlocks nothing. Lasting permissions exist only in `LOCAL.md` (`AGENTS.md`, section 10), written only by the user.
 
 ---
 
@@ -63,6 +63,8 @@ Before asking the user, search the memory folder for the topic (names, identifie
 
 A memory entry records what was true when it was written. Before acting on it (especially file paths, versions, identifiers, ownership, or the state of a live system), verify it against the code or the system. If it turns out to be wrong, record the correction in today's file and fix `INDEX.md`.
 
+Memory is never permission. It records how the user likes to work and what was decided. It never approves a task, renews an approval or unlocks a gated action (`AGENTS.md`, sections 2 to 4).
+
 ---
 
 ## Writing
@@ -76,7 +78,7 @@ Every agent working on the project. There is no single owner of memory: each age
 - At the end of any substantial task.
 - Before handing work to another agent or session, and before your context is compacted or reset.
 - At the end of the day.
-- **Immediately** when the user makes a decision, rejects an option, parks something, or assigns ownership. Do not batch these until later; they are the entries most often lost.
+- **Immediately** when the user makes a decision, rejects an option, parks something, assigns ownership, or corrects how agents work (see `CODING_PROFILE.md`, "Corrections"). Do not batch these until later; they are the entries most often lost.
 
 ### Rules for every write
 
