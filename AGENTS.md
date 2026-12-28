@@ -61,6 +61,8 @@ Each needs a consequence card and an approval:
 
 **Any zone 2 action that deploys, releases, pushes an image or runs paid CI by itself is zone 3.** That includes a merge in a repository the cluster follows, a pipeline that releases on merge, a push that triggers a deploy, preview deploys, and enabling auto-merge. Unless the project instruction file, written by the user, says that pushes, pull requests and merges in this repository trigger no deploy and no paid CI, treat them as zone 3.
 
+**Pushes and pull requests in the user's repositories.** Pushing a non-default branch and opening or updating a pull request in the user's own repositories deploys nothing and runs only free CI (GitHub-hosted runners on public repositories, the user's self-hosted runners on private ones), so it is zone 2 unless that repository's instruction file says otherwise. Merges, tags and default-branch pushes are unchanged.
+
 Before any push to a public repository, whoever approves it, check the diff for secrets and private files, and say on the card that the repository is public.
 
 ### Zone 3: hard gates (the user only)
