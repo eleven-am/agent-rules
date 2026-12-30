@@ -32,7 +32,7 @@ Always work in your own worktree, created from the remote default branch. Never 
 
 - any edit, new file, move, split or removal of tracked files that the goal needs;
 - fixes a review found, splits of files over the size cap, and removal of code nothing uses;
-- tests, builds, the dev server and `verify`, using only local or test-only services; anything that reaches a live or paid service is zone 3;
+- tests, builds, the dev server and `verify`, using local or test-only services; calls an agent makes with its own isis identity or key, within that identity's scopes and budget, to services it was granted, count as zone 1; any other call that reaches a live or paid service is zone 3;
 - local Git on your own branch and worktree: status, diff, log, fetch, commit, rebase or stash of your own unpushed work. Rewriting anything already pushed becomes a force push (zone 3);
 - project memory writes, and adding the user's corrections, in their words, to the "Corrections" section of the project instruction file.
 
